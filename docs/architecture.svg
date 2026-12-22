@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1376" width="920" height="1376" font-family="Helvetica Neue, Helvetica, Arial, Liberation Sans, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">How a datasheet becomes a checked 3D part</title>
+<desc id="d">Datasheet PDF, find pages, Claude reads the numbers, evidence check, decision. If all 11 dimensions agree the part is built directly; otherwise an engineer settles it first. The built file is measured before it is released as a STEP file with an evidence record.</desc>
+<defs><marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#10131a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c1121f"/></marker></defs>
+<rect width="920" height="1376" fill="#fff"/>
+<text x="80" y="48" font-size="28" font-weight="700" fill="#10131a" text-anchor="start">How a datasheet becomes a checked 3D part</text>
+<text x="80" y="98" font-size="18" font-weight="700" fill="#4b5160" text-anchor="start">What the tool does</text>
+<text x="530" y="98" font-size="18" font-weight="700" fill="#4b5160" text-anchor="start">A saved run: test part SBH570-34T</text>
+<path d="M80 112H480M530 112H890" stroke="#10131a" stroke-width="2"/>
+<rect x="80" y="132" width="400" height="82" fill="#fff" stroke="#10131a" stroke-width="2"/>
+<text x="100" y="163" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">Datasheet PDF</text>
+<text x="100" y="189" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Tables, drawings and notes written for people</text>
+<text x="530" y="163" font-size="24" font-weight="700" fill="#0b4f8a" text-anchor="start">8 pages</text>
+<text x="530" y="189" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">A synthetic datasheet made for testing</text>
+<rect x="80" y="250" width="400" height="82" fill="#eaf1f8" stroke="#0b4f8a" stroke-width="2"/>
+<text x="100" y="281" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">1. Find the pages</text>
+<text x="100" y="307" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Keyword ranking keeps 6 pages at most</text>
+<text x="530" y="281" font-size="24" font-weight="700" fill="#0b4f8a" text-anchor="start">5 pages kept</text>
+<text x="530" y="307" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Pages 3, 4, 5, 7 and 8</text>
+<rect x="80" y="368" width="400" height="104" fill="#c1121f" stroke="#c1121f" stroke-width="2"/>
+<text x="100" y="399" font-size="20" font-weight="700" fill="#fff" text-anchor="start">2. Read the numbers: Claude</text>
+<text x="100" y="425" font-size="16" font-weight="400" fill="#fff" text-anchor="start">The only AI model that interprets the page.</text>
+<text x="100" y="447" font-size="16" font-weight="400" fill="#fff" text-anchor="start">Gives value, unit, page and printed line</text>
+<text x="530" y="399" font-size="24" font-weight="700" fill="#0b4f8a" text-anchor="start">12 readings</text>
+<text x="530" y="425" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">For example, from page 5:</text>
+<text x="530" y="447" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">“B Body height 9.29”</text>
+<rect x="80" y="508" width="400" height="126" fill="#eaf1f8" stroke="#0b4f8a" stroke-width="2"/>
+<text x="100" y="539" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">3. Check the evidence</text>
+<text x="100" y="565" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Is that number in the page text?</text>
+<text x="100" y="587" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">If it is only in a drawing, a separate OCR</text>
+<text x="100" y="609" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">engine must see it there, without a hint</text>
+<text x="530" y="539" font-size="24" font-weight="700" fill="#0b4f8a" text-anchor="start">12 of 12 confirmed</text>
+<text x="530" y="565" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">All were found in the page text,</text>
+<text x="530" y="587" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">so OCR was not needed for this part</text>
+<rect x="80" y="670" width="400" height="104" fill="#eaf1f8" stroke="#0b4f8a" stroke-width="2"/>
+<text x="100" y="701" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">4. Decide</text>
+<text x="100" y="727" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Do all 11 dimensions have one agreed</text>
+<text x="100" y="749" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">value? There are no default values</text>
+<text x="530" y="701" font-size="24" font-weight="700" fill="#c1121f" text-anchor="start">10 of 11 settled</text>
+<text x="530" y="727" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Body width conflicts: page 5 prints 6.24 mm,</text>
+<text x="530" y="749" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">page 8 (revision C) prints 6.64 mm. Stop.</text>
+<rect x="80" y="822" width="400" height="104" fill="#fff" stroke="#c1121f" stroke-width="3"/>
+<text x="100" y="853" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">5. An engineer settles it</text>
+<text x="100" y="879" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Picks between marked values, or enters a</text>
+<text x="100" y="901" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">missing one and gives the reason</text>
+<text x="530" y="853" font-size="24" font-weight="700" fill="#c1121f" text-anchor="start">6.64 mm chosen</text>
+<text x="530" y="879" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Name, choice and both printed values are</text>
+<text x="530" y="901" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">saved. This approval was a demonstration</text>
+<rect x="80" y="974" width="400" height="82" fill="#eaf1f8" stroke="#0b4f8a" stroke-width="2"/>
+<text x="100" y="1005" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">6. Build the part</text>
+<text x="100" y="1031" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Fixed CadQuery code draws it, not AI</text>
+<rect x="80" y="1092" width="400" height="82" fill="#eaf1f8" stroke="#0b4f8a" stroke-width="2"/>
+<text x="100" y="1123" font-size="20" font-weight="700" fill="#10131a" text-anchor="start">7. Measure the finished file</text>
+<text x="100" y="1149" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Every size must match within 0.02 mm</text>
+<text x="530" y="1123" font-size="24" font-weight="700" fill="#0b4f8a" text-anchor="start">11 of 11 sizes match</text>
+<text x="530" y="1149" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Measured from the saved file</text>
+<rect x="80" y="1210" width="400" height="82" fill="#0b4f8a" stroke="#0b4f8a" stroke-width="2"/>
+<text x="100" y="1241" font-size="20" font-weight="700" fill="#fff" text-anchor="start">STEP file + evidence record</text>
+<text x="100" y="1267" font-size="16" font-weight="400" fill="#fff" text-anchor="start">Opens in CAD tools; every size has a source</text>
+<g transform="translate(640 1032) scale(5.2 -5.2)"><path d="M-14.46,-7.83L17.78,4.13M-14.46,-7.83L-14.46,-0.71M-14.46,-0.71L0.05,4.67M0.05,-0.60L0.05,4.67M0.05,-0.60L3.27,0.60M3.27,0.60L3.27,5.87M3.27,5.87L17.78,11.25M17.78,4.13L17.78,11.25M-17.78,-4.13L-14.46,-7.83M17.78,11.25L14.46,14.95M-17.78,2.98L-14.46,-0.71M-0.35,5.12L0.05,4.67M-14.17,-0.01L-0.35,5.12M-16.69,2.79L-14.17,-0.01M14.17,14.24L-16.69,2.79M16.69,11.44L14.17,14.24M2.87,6.31L16.69,11.44M3.27,5.87L2.87,6.31M14.46,14.95L-17.78,2.98M2.87,1.04L2.87,6.31M3.27,0.60L2.87,1.04M2.62,4.69L2.57,4.67M1.89,4.42L1.57,4.30M0.89,4.05L0.84,4.03M0.16,3.78L0.05,3.73M0.41,1.07L0.84,1.23M0.16,1.35L0.41,1.07M2.14,1.71L2.57,1.87M1.89,1.99L2.14,1.71M1.14,2.83L1.57,2.99M0.89,3.10L1.14,2.83M2.62,3.75L2.87,3.47M-17.78,-4.13L-17.78,2.98M14.17,10.79L14.17,14.24M-13.45,-7.70L-13.45,-7.45M-13.01,-7.54L-13.01,-7.29M-13.45,-7.70L-13.01,-7.54M-13.07,0.40L-13.26,0.61M-13.26,0.61L-13.70,0.45M-13.70,0.16L-13.70,0.45M-13.70,0.45L-13.50,0.23M-13.61,-7.52L-13.45,-7.70M-11.72,-7.05L-11.72,-6.81M-11.28,-6.89L-11.28,-6.65M-11.72,-7.05L-11.28,-6.89M-11.34,1.04L-11.53,1.25M-11.53,1.25L-11.97,1.09M-11.97,0.81L-11.97,1.09M-11.97,1.09L-11.77,0.88M-11.88,-6.87L-11.72,-7.05M-9.98,-6.41L-9.98,-6.17M-9.55,-6.25L-9.55,-6.01M-9.98,-6.41L-9.55,-6.25M-9.61,1.68L-9.80,1.90M-9.80,1.90L-10.23,1.74M-10.23,1.45L-10.23,1.74M-10.23,1.74L-10.04,1.52M-10.15,-6.23L-9.98,-6.41M-8.25,-5.77L-8.25,-5.53M-7.82,-5.61L-7.82,-5.37M-8.25,-5.77L-7.82,-5.61M-7.88,2.32L-8.07,2.54M-8.07,2.54L-8.50,2.38M-8.50,2.09L-8.50,2.38M-8.50,2.38L-8.31,2.16M-8.41,-5.59L-8.25,-5.77M-6.52,-5.12L-6.52,-4.88M-6.09,-4.96L-6.09,-4.72M-6.52,-5.12L-6.09,-4.96M-6.14,2.97L-6.34,3.18M-6.34,3.18L-6.77,3.02M-6.77,2.73L-6.77,3.02M-6.77,3.02L-6.58,2.81M-6.68,-4.94L-6.52,-5.12M-4.79,-4.48L-4.79,-4.24M-4.35,-4.32L-4.35,-4.08M-4.79,-4.48L-4.35,-4.32M-4.41,3.61L-4.60,3.82M-4.60,3.82L-5.04,3.66M-5.04,3.38L-5.04,3.66M-5.04,3.66L-4.84,3.45M-4.95,-4.30L-4.79,-4.48M-3.06,-3.84L-3.06,-3.60M-2.62,-3.68L-2.62,-3.44M-3.06,-3.84L-2.62,-3.68M-2.68,4.25L-2.87,4.47M-2.87,4.47L-3.31,4.31M-3.31,4.02L-3.31,4.31M-3.31,4.31L-3.11,4.09M-3.22,-3.66L-3.06,-3.84M-1.32,-3.20L-1.32,-2.96M-0.89,-3.04L-0.89,-2.79M-1.32,-3.20L-0.89,-3.04M-0.95,4.89L-1.14,5.11M-1.14,5.11L-1.57,4.95M-1.57,4.66L-1.57,4.95M-1.57,4.95L-1.38,4.73M-1.49,-3.02L-1.32,-3.20M0.41,-2.55L0.41,-2.31M0.41,1.07L0.41,5.31M0.41,5.31L0.84,5.47M0.84,-2.39L0.84,-2.15M0.84,1.23L0.84,5.47M0.41,-2.55L0.84,-2.39M0.84,5.47L0.59,5.75M0.59,5.75L0.16,5.59M0.16,1.35L0.16,5.59M0.16,5.59L0.41,5.31M0.25,-2.37L0.41,-2.55M2.14,-1.91L2.14,-1.67M2.14,1.71L2.14,5.96M2.14,5.96L2.57,6.12M2.57,-1.75L2.57,-1.51M2.57,1.87L2.57,6.12M2.14,-1.91L2.57,-1.75M2.57,6.12L2.32,6.40M2.32,6.40L1.89,6.23M1.89,1.99L1.89,6.23M1.89,6.23L2.14,5.96M1.98,-1.73L2.14,-1.91M3.87,-1.27L3.87,-1.03M4.31,-1.11L4.31,-0.87M3.87,-1.27L4.31,-1.11M4.25,6.82L4.06,7.04M4.06,7.04L3.62,6.88M3.62,6.59L3.62,6.88M3.62,6.88L3.82,6.66M3.71,-1.09L3.87,-1.27M5.60,-0.63L5.60,-0.38M6.04,-0.46L6.04,-0.22M5.60,-0.63L6.04,-0.46M5.98,7.47L5.79,7.68M5.79,7.68L5.35,7.52M5.35,7.23L5.35,7.52M5.35,7.52L5.55,7.31M5.44,-0.44L5.60,-0.63M7.34,0.02L7.34,0.26M7.77,0.18L7.77,0.42M7.34,0.02L7.77,0.18M7.71,8.11L7.52,8.32M7.52,8.32L7.09,8.16M7.09,7.88L7.09,8.16M7.09,8.16L7.28,7.95M7.17,0.20L7.34,0.02M9.07,0.66L9.07,0.90M9.50,0.82L9.50,1.06M9.07,0.66L9.50,0.82M9.45,8.75L9.25,8.97M9.25,8.97L8.82,8.81M8.82,8.52L8.82,8.81M8.82,8.81L9.01,8.59M8.91,0.84L9.07,0.66M10.80,1.30L10.80,1.54M11.23,1.46L11.23,1.70M10.80,1.30L11.23,1.46M11.18,9.39L10.98,9.61M10.98,9.61L10.55,9.45M10.55,9.16L10.55,9.45M10.55,9.45L10.74,9.23M10.64,1.48L10.80,1.30M12.53,1.95L12.53,2.19M12.97,2.11L12.97,2.35M12.53,1.95L12.97,2.11M12.91,10.04L12.72,10.25M12.72,10.25L12.28,10.09M12.28,9.80L12.28,10.09M12.28,10.09L12.48,9.88M12.37,2.13L12.53,1.95M14.26,2.59L14.26,2.83M14.70,2.75L14.70,2.99M14.26,2.59L14.70,2.75M14.64,10.68L14.45,10.90M14.45,10.90L14.01,10.73M14.01,10.45L14.01,10.73M14.01,10.73L14.21,10.52M14.10,2.77L14.26,2.59M-14.45,0.30L-14.45,1.28M-14.45,1.28L-14.01,1.45M-14.01,0.05L-14.01,1.45M-14.01,1.45L-14.26,1.72M-14.26,1.72L-14.70,1.56M-14.70,0.58L-14.70,1.56M-14.70,1.56L-14.45,1.28M-12.72,0.53L-12.72,1.93M-12.72,1.93L-12.28,2.09M-12.28,0.69L-12.28,2.09M-12.28,2.09L-12.53,2.37M-12.53,2.37L-12.97,2.21M-12.97,0.43L-12.97,2.21M-12.97,2.21L-12.72,1.93M-10.98,1.17L-10.98,2.57M-10.98,2.57L-10.55,2.73M-10.55,1.33L-10.55,2.73M-10.55,2.73L-10.80,3.01M-10.80,3.01L-11.23,2.85M-11.23,1.08L-11.23,2.85M-11.23,2.85L-10.98,2.57M-9.25,1.81L-9.25,3.21M-9.25,3.21L-8.82,3.37M-8.82,1.97L-8.82,3.37M-8.82,3.37L-9.07,3.65M-9.07,3.65L-9.50,3.49M-9.50,1.72L-9.50,3.49M-9.50,3.49L-9.25,3.21M-7.52,2.46L-7.52,3.86M-7.52,3.86L-7.09,4.02M-7.09,2.62L-7.09,4.02M-7.09,4.02L-7.34,4.30M-7.34,4.30L-7.77,4.13M-7.77,2.36L-7.77,4.13M-7.77,4.13L-7.52,3.86M-5.79,3.10L-5.79,4.50M-5.79,4.50L-5.35,4.66M-5.35,3.26L-5.35,4.66M-5.35,4.66L-5.60,4.94M-5.60,4.94L-6.04,4.78M-6.04,3.01L-6.04,4.78M-6.04,4.78L-5.79,4.50M-4.06,3.74L-4.06,5.14M-4.06,5.14L-3.62,5.30M-3.62,3.90L-3.62,5.30M-3.62,5.30L-3.87,5.58M-3.87,5.58L-4.31,5.42M-4.31,3.65L-4.31,5.42M-4.31,5.42L-4.06,5.14M-2.32,4.38L-2.32,5.78M-2.32,5.78L-1.89,5.95M-1.89,4.54L-1.89,5.95M-1.89,5.95L-2.14,6.22M-2.14,6.22L-2.57,6.06M-2.57,4.29L-2.57,6.06M-2.57,6.06L-2.32,5.78M-0.59,5.03L-0.59,6.43M-0.59,6.43L-0.16,6.59M-0.16,4.90L-0.16,6.59M-0.16,6.59L-0.41,6.87M-0.41,6.87L-0.84,6.71M-0.84,4.93L-0.84,6.71M-0.84,6.71L-0.59,6.43M1.14,2.83L1.14,7.07M1.14,7.07L1.57,7.23M1.57,2.99L1.57,7.23M1.57,7.23L1.32,7.51M1.32,7.51L0.89,7.35M0.89,3.10L0.89,7.35M0.89,7.35L1.14,7.07M2.87,6.31L2.87,7.71M2.87,7.71L3.31,7.87M3.31,6.47L3.31,7.87M3.31,7.87L3.06,8.15M3.06,8.15L2.62,7.99M2.62,3.75L2.62,7.99M2.62,7.99L2.87,7.71M4.60,6.95L4.60,8.36M4.60,8.36L5.04,8.52M5.04,7.12L5.04,8.52M5.04,8.52L4.79,8.79M4.79,8.79L4.35,8.63M4.35,6.86L4.35,8.63M4.35,8.63L4.60,8.36M6.34,7.60L6.34,9.00M6.34,9.00L6.77,9.16M6.77,7.76L6.77,9.16M6.77,9.16L6.52,9.44M6.52,9.44L6.09,9.28M6.09,7.50L6.09,9.28M6.09,9.28L6.34,9.00M8.07,8.24L8.07,9.64M8.07,9.64L8.50,9.80M8.50,8.40L8.50,9.80M8.50,9.80L8.25,10.08M8.25,10.08L7.82,9.92M7.82,8.15L7.82,9.92M7.82,9.92L8.07,9.64M9.80,8.88L9.80,10.28M9.80,10.28L10.23,10.44M10.23,9.04L10.23,10.44M10.23,10.44L9.98,10.72M9.98,10.72L9.55,10.56M9.55,8.79L9.55,10.56M9.55,10.56L9.80,10.28M11.53,9.53L11.53,10.93M11.53,10.93L11.97,11.09M11.97,9.69L11.97,11.09M11.97,11.09L11.72,11.37M11.72,11.37L11.28,11.21M11.28,9.43L11.28,11.21M11.28,11.21L11.53,10.93M13.26,10.17L13.26,11.57M13.26,11.57L13.70,11.73M13.70,10.33L13.70,11.73M13.70,11.73L13.45,12.01M13.45,12.01L13.01,11.85M13.01,10.08L13.01,11.85M13.01,11.85L13.26,11.57" fill="none" stroke="#10131a" stroke-width=".16" stroke-linecap="round"/></g>
+<text x="770" y="1005" font-size="20" font-weight="700" fill="#0b4f8a" text-anchor="start">34 pins</text>
+<text x="770" y="1031" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">37.23 × 6.64</text>
+<text x="770" y="1053" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">× 9.29 mm</text>
+<text x="530" y="1241" font-size="20" font-weight="700" fill="#0b4f8a" text-anchor="start">A checked part, or none</text>
+<text x="530" y="1267" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">If a size is still open, no part is made</text>
+<path d="M280 214V247" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<path d="M280 332V365" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<path d="M280 472V505" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<path d="M280 634V667" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<path d="M280 774V819" fill="none" stroke="#c1121f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="294" y="804" font-size="16" font-weight="700" fill="#c1121f" text-anchor="start">No: missing or conflicting</text>
+<path d="M280 926V971" fill="none" stroke="#c1121f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="294" y="956" font-size="16" font-weight="700" fill="#c1121f" text-anchor="start">Approved</text>
+<path d="M280 1056V1089" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<path d="M280 1174V1207" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<path d="M80 722H44V1015H77" fill="none" stroke="#10131a" stroke-width="2.5" marker-end="url(#k)"/>
+<text transform="translate(32 874) rotate(-90)" font-size="16" font-weight="700" fill="#10131a" text-anchor="middle">Yes: build directly</text>
+<rect x="80" y="1332" width="20" height="20" fill="#eaf1f8" stroke="#0b4f8a" stroke-width="2.5"/>
+<text x="110" y="1348" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">Ordinary code</text>
+<rect x="250" y="1332" width="20" height="20" fill="#c1121f" stroke="#c1121f" stroke-width="2.5"/>
+<text x="280" y="1348" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">AI model</text>
+<rect x="380" y="1332" width="20" height="20" fill="#fff" stroke="#c1121f" stroke-width="2.5"/>
+<text x="410" y="1348" font-size="16" font-weight="400" fill="#10131a" text-anchor="start">A person</text>
+</svg>

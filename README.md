@@ -1,28 +1,53 @@
 # Datasheet-to-CAD
 
-Reads a connector datasheet (PDF), finds the dimensions of one part number, and builds a checked
-3D part (STEP). Every dimension keeps its page number and the printed line it came from. If a
-dimension is missing or the datasheet contradicts itself, nothing is built and an engineer is asked.
+**Give it a connector datasheet (PDF) and a part number. It returns a 3D model in which every
+dimension traces back to a printed page or an engineer's recorded decision, or a list of what still needs settling.**
+
+Engineers often need a 3D model of a part when all they have is a PDF. AI can read the PDF, but one
+confident wrong number gives a part that looks perfect and doesn't fit. Here the AI only reads.
+Separate checks decide whether each number can be trusted, and ordinary code draws the part.
+
+This is a prototype for one connector type: two-row shrouded pin headers soldered through a circuit board.
+
+## Architecture
+
+![Architecture: the datasheet's pages are found by keyword, Claude reads the numbers, and each number is checked against the page. If all 11 dimensions agree, the part is built. If not, an engineer settles it first. The finished file is then measured. In the example, two pages disagree about the body width, so the tool stops.](docs/architecture.svg)
+
+The example is a synthetic datasheet made for testing. It prints two different body widths, 0.4 mm apart.
+A simple rule-based reader missed the conflict and built the wrong part. With Claude and the checks, the
+tool stopped and asked.
+
+### Why each number can be trusted
+
+| Question | How it is checked | If it fails |
+|---|---|---|
+| Is the number really printed there? | The quoted line must be in the page text and contain the number. If the number is only in a drawing, a separate text-recognition (OCR) engine must see it within about 3 mm of where Claude pointed. It is never told what to expect. | The reading is rejected |
+| Is there one clear answer? | All 11 dimensions need a supported value, and repeated values must agree within 0.02 mm. | An engineer decides |
+| Is this a part it can build? | Claude must identify a straight, board-soldered header, and the shape must be possible (for example, pins can't touch). | Nothing is built |
+| Did the right part come out? | The saved STEP file is reopened and measured, without using the numbers it was built from. | It is not marked as built |
+
+These checks prove that a number is printed on the page, not that it means what Claude says it means.
+An engineer still has to review the part.
+
+### Where each step lives
+
+| Step | File | Uses |
+|---|---|---|
+| 1. Find the pages | `d2c/retrieve.py` | BM25 keyword ranking |
+| 2. Read the numbers | `d2c/readers.py` | Claude with structured outputs, or a free rule-based reader for comparison |
+| 3. Check the evidence | `d2c/readings.py`, `d2c/ocr.py` | Text matching, RapidOCR |
+| 4. Decide | `d2c/pipeline.py`, `d2c/spec.py` | Pydantic rules, no default values |
+| 5. Engineer review | `d2c/review.py`, `d2c/review.html` | Local web page |
+| 6. Build | `d2c/cad.py` | CadQuery |
+| 7. Measure | `d2c/measure.py` | CadQuery, separate from the drawing code |
+
+## The review page
 
 ![Review page: the datasheet prints two body widths, and an engineer has to choose](docs/review.png)
 
-A prototype for one connector type: two-row shrouded pin headers soldered through a circuit board.
-The pictures show a synthetic datasheet made for testing.
-
-## How it works
-
-1. **Find pages** (`retrieve.py`): keyword ranking (BM25) keeps the few pages that matter.
-2. **Read** (`readers.py`): Claude reads page text and images with structured outputs. A simple
-   rule-based reader does the same job for free and is the baseline to beat.
-3. **Check** (`readings.py`): the quoted line must exist on the cited page and contain the value.
-   If the number is only in a drawing, a separate OCR engine (`ocr.py`), which is not told the
-   expected value, must see it where Claude pointed. Missing and conflicting dimensions stop the
-   build. There are no default values.
-4. **Build** (`cad.py`): CadQuery makes the housing and pins.
-5. **Measure** (`measure.py`): the saved STEP file is measured and compared with the datasheet.
-6. **Review** (`review.py`): when the tool stops, an engineer sees each number marked on the
-   drawing, settles conflicts, fills gaps with a stated reason (calculations such as `2.54*17+7.62`
-   are accepted), and approves. The approval records who decided what; the AI's report is kept as is.
+When the tool stops, an engineer sees each number marked on the page, settles conflicts and fills gaps with
+a stated reason (calculations such as `2.54*17+7.62` are accepted). The approval records who decided what,
+and the AI's original report is kept unchanged.
 
 ## Try it (free, no account needed)
 
@@ -55,6 +80,18 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 ## Results so far
 
+- **Synthetic datasheets:** Claude with the checks made the right decision on 5 of 5. The rule-based
+  reader got 3 of 5 and built one wrong part.
+- **Real datasheets:** Claude read 26 of 26 printed dimensions correctly across four of them. The tool
+  stopped on all four, correctly, because none prints every dimension it needs.
+- **Cost:** about $0.05 per real datasheet.
+
+These samples are small, and the checks were improved after seeing the real datasheets. The results show that
+the approach can work, not how accurate it is.
+
+<details>
+<summary><b>Full results and method</b></summary>
+
 Rule-based baseline, 20 synthetic datasheets (4 per variation):
 
 | Variation | Dimensions right | Right decision | Wrong part built |
@@ -78,7 +115,7 @@ the baseline on the same 5:
 Claude used the drawing to interpret the letter-only table, and reported both body widths when two
 pages disagreed. Five clean synthetic datasheets are too few to state an accuracy.
 
-### Four real datasheets
+#### Four real datasheets
 
 Würth, Adam Tech (54-page catalog), econ connect and Chufon; sources and hand-read answers are in
 `evals/real_truth.json`. None prints every dimension this version needs, so the right decision was
@@ -102,6 +139,8 @@ to stop on all four, and it did, in both runs ($0.19 each).
 The changes were made after seeing these four datasheets, so the second column is not an
 independent test. The answers were read by an AI assistant and need an engineer's check.
 
+</details>
+
 ## Limits
 
 - The review page is for one person on their own computer: it has no sign-in, and the reviewer's
@@ -112,5 +151,7 @@ independent test. The answers were read by an AI assistant and need an engineer'
   without an engineer filling in missing sizes.
 - Finding pages is easy in the synthetic datasheets (7 or 8 pages) and was tried on one long catalog.
 - PDFs with no text on any page are refused. Tolerances are not read.
-- The value check proves a number is printed where the reader says, not that it means what the
-  reader says. An engineer still has to review the part.
+
+## License
+
+MIT. See `LICENSE`.
