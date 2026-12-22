@@ -1,0 +1,172 @@
+{
+  "part": "SBH570-34T",
+  "datasheet": "conflict-00.pdf",
+  "reader": "claude",
+  "status": "needs_review",
+  "pages_read": [
+    3,
+    4,
+    5,
+    7,
+    8
+  ],
+  "cost_usd": 0.051716,
+  "values_mm": {
+    "positions": 34.0,
+    "pitch": 2.0,
+    "length": 37.23,
+    "height": 9.29,
+    "wall": 0.8,
+    "floor": 2.41,
+    "key": 3.72,
+    "pin": 0.5,
+    "tail": 2.32,
+    "mating": 5.54
+  },
+  "evidence": {
+    "positions": {
+      "page": 4,
+      "quote": "SBH570-34T 34 37.23 50",
+      "box": [
+        190.0,
+        277.0,
+        205.0,
+        290.0
+      ],
+      "confirmed_by": "text"
+    },
+    "pitch": {
+      "page": 5,
+      "quote": "E Pin pitch 2.00",
+      "box": [
+        284.0,
+        196.0,
+        311.0,
+        209.0
+      ],
+      "confirmed_by": "text"
+    },
+    "length": {
+      "page": 4,
+      "quote": "SBH570-34T 34 37.23 50",
+      "box": [
+        262.0,
+        277.0,
+        297.0,
+        290.0
+      ],
+      "confirmed_by": "text"
+    },
+    "height": {
+      "page": 5,
+      "quote": "B Body height 9.29",
+      "box": [
+        284.0,
+        250.0,
+        311.0,
+        263.0
+      ],
+      "confirmed_by": "text"
+    },
+    "wall": {
+      "page": 5,
+      "quote": "J Shroud wall thickness 0.80",
+      "box": [
+        284.0,
+        277.0,
+        311.0,
+        290.0
+      ],
+      "confirmed_by": "text"
+    },
+    "floor": {
+      "page": 5,
+      "quote": "C Floor thickness 2.41",
+      "box": [
+        284.0,
+        304.0,
+        311.0,
+        317.0
+      ],
+      "confirmed_by": "text"
+    },
+    "key": {
+      "page": 5,
+      "quote": "K Key slot width 3.72",
+      "box": [
+        284.0,
+        331.0,
+        311.0,
+        344.0
+      ],
+      "confirmed_by": "text"
+    },
+    "pin": {
+      "page": 5,
+      "quote": "G Pin size (square) 0.50",
+      "box": [
+        284.0,
+        358.0,
+        311.0,
+        371.0
+      ],
+      "confirmed_by": "text"
+    },
+    "tail": {
+      "page": 5,
+      "quote": "L Solder tail length 2.32",
+      "box": [
+        284.0,
+        385.0,
+        311.0,
+        398.0
+      ],
+      "confirmed_by": "text"
+    },
+    "mating": {
+      "page": 5,
+      "quote": "A Mating pin length 5.54",
+      "box": [
+        284.0,
+        412.0,
+        311.0,
+        425.0
+      ],
+      "confirmed_by": "text"
+    }
+  },
+  "missing": [],
+  "conflicts": {
+    "width": [
+      {
+        "field": "width",
+        "value": 6.24,
+        "unit": "mm",
+        "page": 5,
+        "quote": "M Body width 6.24",
+        "box": [
+          284.0,
+          223.0,
+          311.0,
+          236.0
+        ]
+      },
+      {
+        "field": "width",
+        "value": 6.64,
+        "unit": "mm",
+        "page": 8,
+        "quote": "Rev C header dimensions: Body width 6.64 mm for all positions.",
+        "box": [
+          343.0,
+          124.0,
+          373.0,
+          138.0
+        ]
+      }
+    ]
+  },
+  "rejected": [],
+  "problems": [],
+  "measured_mm": {}
+}

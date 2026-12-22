@@ -1,0 +1,9 @@
+.venv/
+out/
+data/
+__pycache__/
+.pytest_cache/
+.env
+.DS_Store
+examples/**/approved/
+.claude/

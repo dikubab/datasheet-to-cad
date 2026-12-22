@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datasheet review</title>
+<style>
+:root { --paper:#f3f5f4; --panel:#fff; --ink:#17211f; --soft:#5a6865; --line:#d5dcda; --mark:#0b6e63; --mark-bg:#e2f1ee;
+  --warn:#a04a00; --warn-bg:#fdf0e2; --bad:#a8231c; --bad-bg:#fbeae8; }
+* { box-sizing:border-box }
+body { margin:0; height:100vh; display:grid; grid-template-rows:auto 1fr; background:var(--paper); color:var(--ink);
+  font:15px/1.45 "Avenir Next", "Segoe UI", system-ui, sans-serif }
+button, input, select { font:inherit; color:inherit }
+button { cursor:pointer; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px 11px }
+button:hover { border-color:var(--mark) }
+:focus-visible { outline:2px solid var(--mark); outline-offset:2px }
+header { display:flex; gap:14px; align-items:center; padding:10px 18px; background:var(--panel); border-bottom:1px solid var(--line) }
+h1 { font-size:16px; margin:0 }
+header select { padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--panel); max-width:46vw }
+main { display:grid; grid-template-columns:minmax(0,1fr) 440px; min-height:0 }
+#sheet { display:grid; grid-template-rows:auto 1fr; min-width:0; min-height:0; border-right:1px solid var(--line) }
+#tools { display:flex; flex-wrap:wrap; gap:6px; padding:8px 18px; align-items:center }
+#tools [aria-pressed=true] { background:var(--mark); border-color:var(--mark); color:#fff }
+#tools .gap { flex:1 }
+#view { overflow:auto; padding:0 18px 18px }
+#page { position:relative; background:#fff; box-shadow:0 0 0 1px var(--line) }
+#page img { display:block; width:100% }
+.box { position:absolute; padding:0; border:2px solid var(--mark); border-radius:3px; background:rgb(11 110 99 / .1) }
+.box.conflict { border-color:var(--warn); background:rgb(160 74 0 / .12) }
+.box.now { box-shadow:0 0 0 5px rgb(11 110 99 / .28) }
+.box.conflict.now { box-shadow:0 0 0 5px rgb(160 74 0 / .3) }
+#side { display:grid; grid-template-rows:1fr auto; min-height:0; background:var(--panel) }
+#fields { overflow:auto }
+.note { margin:0; padding:12px 18px; border-bottom:1px solid var(--line) }
+.note.bad { background:var(--bad-bg); color:var(--bad) }
+.field { padding:11px 18px; border-bottom:1px solid var(--line); border-left:4px solid transparent }
+.field.open { border-left-color:var(--warn) }
+.field.now { background:var(--mark-bg) }
+.top { display:flex; align-items:baseline; gap:10px }
+.top .name { flex:1; font-weight:600; text-align:left; background:none; border:0; padding:0 }
+.value { font-variant-numeric:tabular-nums; font-weight:600 }
+.from { color:var(--soft); font-size:13px; margin-top:2px; overflow-wrap:anywhere }
+.open .state { color:var(--warn); font-size:13px; font-weight:600 }
+.options { display:grid; gap:4px; margin-top:7px }
+.options label { display:flex; gap:8px; align-items:baseline }
+.typed { display:grid; grid-template-columns:130px 1fr; gap:6px; margin-top:7px }
+input[type=text] { width:100%; padding:6px 8px; border:1px solid #9aa8a5; border-radius:6px; background:#fff }
+.link { border:0; background:none; padding:0; color:var(--mark); text-decoration:underline; font-size:13px }
+.readonly .typed, .readonly .link, .readonly input { display:none }
+.error { color:var(--bad); font-size:13px; margin-top:4px }
+#finish { padding:13px 18px; border-top:1px solid var(--line); display:grid; gap:9px }
+#finish .row { display:flex; gap:8px; align-items:end }
+#finish label { flex:1; font-size:13px; color:var(--soft) }
+#go { background:var(--mark); border-color:var(--mark); color:#fff; font-weight:600; padding:7px 15px }
+#go:disabled { background:#dfe5e3; border-color:#dfe5e3; color:#5a6865; cursor:not-allowed }
+#problems { color:var(--bad); font-size:13px }
+#result { padding:16px 18px; border-bottom:1px solid var(--line) }
+#result h2 { font-size:16px; margin:0 0 4px }
+#result img { width:100%; border:1px solid var(--line); margin:10px 0 }
+#result a { color:var(--mark); font-weight:600 }
+table { border-collapse:collapse; width:100%; font-size:13px; font-variant-numeric:tabular-nums; margin-top:8px }
+th, td { text-align:right; vertical-align:top; padding:3px 0 3px 10px; border-bottom:1px solid var(--line) } th:first-child, td:first-child { text-align:left; padding-left:0 }
+[hidden] { display:none !important }
+@media (max-width:900px) { body { height:auto } main { grid-template-columns:1fr } #view { height:55vh } #sheet { border-right:0 }
+  .typed { grid-template-columns:1fr } #finish { position:sticky; bottom:0; background:var(--panel) } }
+</style>
+</head>
+<body>
+<header><h1>Datasheet review</h1>
+<label for="case" hidden>Part</label><select id="case" aria-label="Part to review"></select></header>
+<main>
+<section id="sheet" aria-label="Datasheet">
+  <div id="tools"><span id="tabs"></span><span class="gap"></span>
+    <button id="out" aria-label="Zoom out">−</button><span id="zoom" aria-live="polite"></span><button id="in" aria-label="Zoom in">+</button></div>
+  <div id="view"><div id="page"><img id="img" alt=""></div></div>
+</section>
+<section id="side" aria-label="Dimensions">
+  <div id="fields"><div id="result" hidden></div><div id="banner"></div><div id="list"></div></div>
+  <form id="finish">
+    <div id="left"></div><div id="problems" role="alert"></div>
+    <div class="row"><label>Your name<input type="text" id="who" autocomplete="name"></label>
+    <button id="go" disabled>Approve and build</button></div>
+  </form>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+let data, choices, checked, pageNo, now, zoom = 100, timer, serial = 0;
+
+async function api(path, body) {
+  const r = await fetch(path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw Error(j.error);
+  return j;
+}
+const shown = (f, v) => f === "positions" ? `${v}` : `${v} mm`;
+const words = { built: "ready", needs_review: "needs review", approved: "approved", mismatch: "mismatch", unsupported: "not supported" };
+
+async function listCases(keep) {
+  const cases = await api("/api/cases");
+  $("case").replaceChildren(...cases.map(c => el("option", { value: c.id, textContent: `${c.part}: ${words[c.status]} (${c.datasheet})` })));
+  if (keep !== undefined) $("case").value = keep;
+}
+async function open(id) {
+  data = await api(`/api/cases/${id}`);
+  choices = {}; now = null; checked = null; zoom = 100;
+  const first = data.pages.find(p => p.used) || data.pages[0];
+  const count = n => boxes().filter(b => b.page === n).length;
+  pageNo = data.pages.reduce((a, b) => count(b.number) > count(a.number) ? b : a, first).number;
+  drawFields(); drawPage(); drawResult(data.approval); await check();
+}
+function boxes() {
+  const r = data.report, out = [];
+  for (const [f, e] of Object.entries(r.evidence)) if (e.box) out.push({ f, page: e.page, box: e.box });
+  for (const [f, os] of Object.entries(r.conflicts)) os.forEach((o, i) => o.box && out.push({ f, i, page: o.page, box: o.box, conflict: true }));
+  return out;
+}
+function drawPage() {
+  const p = data.pages.find(p => p.number === pageNo);
+  $("tabs").replaceChildren(...data.pages.map(q => {
+    const b = el("button", { textContent: `Page ${q.number}`, onclick: () => { pageNo = q.number; drawPage(); } });
+    b.setAttribute("aria-pressed", q.number === pageNo); return b; }), " ");
+  const src = `/pages/${data.id}/${pageNo}`;
+  if (!$("img").src.endsWith(src)) { $("img").src = src; $("img").alt = `Datasheet page ${pageNo}`; }
+  $("img").style.aspectRatio = `${p.width} / ${p.height}`;
+  $("page").style.width = zoom + "%"; $("zoom").textContent = zoom + "%";
+  document.querySelectorAll(".box").forEach(b => b.remove());
+  for (const b of boxes().filter(b => b.page === pageNo)) {
+    const [x1, y1, x2, y2] = b.box, pad = 2;
+    const n = el("button", { className: "box" + (b.conflict ? " conflict" : "") + (now && now.f === b.f && (now.i ?? b.i) === b.i ? " now" : ""),
+      title: data.fields[b.f], onclick: () => { focusOn(b.f, b.i, false); $("f-" + b.f).scrollIntoView({ block: "center" }); } });
+    n.setAttribute("aria-label", data.fields[b.f]);
+    Object.assign(n.style, { left: (x1 - pad) / p.width * 100 + "%", top: (y1 - pad) / p.height * 100 + "%",
+      width: (x2 - x1 + 2 * pad) / p.width * 100 + "%", height: (y2 - y1 + 2 * pad) / p.height * 100 + "%" });
+    $("page").append(n);
+  }
+}
+function focusOn(f, i, move = true) {
+  now = { f, i };
+  const b = boxes().find(b => b.f === f && (i === undefined || b.i === i));
+  if (b) pageNo = b.page;
+  if (b && move && zoom < 200) zoom = 200;
+  drawPage();
+  document.querySelectorAll(".field").forEach(n => n.classList.toggle("now", n.id === "f-" + f));
+  if (b && move) {
+    const p = data.pages.find(p => p.number === pageNo), v = $("view"), g = $("page");
+    v.scrollTo({ left: (b.box[0] + b.box[2]) / 2 / p.width * g.offsetWidth - v.clientWidth / 2,
+                 top: (b.box[1] + b.box[3]) / 2 / p.height * (g.offsetWidth * p.height / p.width) - v.clientHeight / 2 });
+  }
+}
+function changed() { if (!$("result").hidden) $("result").querySelector("h2").textContent = "Earlier build: your new changes are not in it yet"; }
+function choose(f, c) { choices[f] = c; changed(); clearTimeout(timer); timer = setTimeout(check, 250); }
+
+function drawFields() {
+  const r = data.report;
+  $("banner").replaceChildren(...(data.unsupported ? [el("p", { className: "note bad", textContent:
+    "This part is not a straight header soldered to a board, so it cannot be built here. The readings are shown for reference." })] : []));
+  $("list").classList.toggle("readonly", data.unsupported);
+  $("list").replaceChildren(...Object.entries(data.fields).map(([f, name]) => {
+    const e = r.evidence[f], os = r.conflicts[f], box = el("div", { className: "field", id: "f-" + f });
+    const title = el("button", { type: "button", className: "name", textContent: name, onclick: () => focusOn(f) });
+    box.append(el("div", { className: "top" }, title, el("span", { className: "state" }), el("span", { className: "value" })));
+    if (e) box.append(el("div", { className: "from", textContent:
+      `Page ${e.page}, ${e.confirmed_by === "ocr" ? "drawing, confirmed by OCR" : "page text"}: ${e.quote}` }));
+    if (os) box.append(el("div", { className: "options" }, ...os.map((o, i) => el("label", {},
+      el("input", { type: "radio", name: f, onchange: () => { typed.hidden = true; choose(f, { use: "option", index: i }); focusOn(f, i); } }),
+      el("span", { textContent: `${data.options[f][i]} mm, page ${o.page}: ${o.quote}` })))));
+    for (const x of r.rejected.filter(x => x.field === f)) box.append(el("div", { className: "from", textContent:
+      `The AI also read ${x.value} ${x.unit} on page ${x.page}, but it was rejected: ${x.why}` }));
+    const entry = el("input", { type: "text", placeholder: "mm, or 2.54*17" }), why = el("input", { type: "text", placeholder: "Where it comes from" });
+    entry.setAttribute("aria-label", `${name}: value in mm or a calculation`); why.setAttribute("aria-label", `${name}: reason`);
+    const typed = el("div", { className: "typed", hidden: !!(e || os) }, entry, why);
+    const send = () => choose(f, { use: "typed", entry: entry.value, reason: why.value });
+    entry.oninput = why.oninput = send; entry.onfocus = why.onfocus = () => focusOn(f, undefined, false);
+    if (e || os) box.append(el("button", { type: "button", className: "link", textContent: "Enter another value", onclick: ev => {
+      typed.hidden = !typed.hidden; ev.target.textContent = typed.hidden ? "Enter another value" : "Cancel";
+      box.querySelectorAll("input[type=radio]").forEach(x => x.checked = false);
+      if (typed.hidden) { delete choices[f]; changed(); check(); } else { send(); entry.focus(); } } }));
+    box.append(typed, el("div", { className: "error" }));
+    return box;
+  }));
+}
+async function check() {
+  const mine = ++serial, id = data.id;
+  let c;
+  try { c = await api(`/api/cases/${id}/check`, { choices }); } catch (e) { $("problems").textContent = e.message; return; }
+  if (mine !== serial || id !== data.id) return;
+  checked = c;
+  for (const f of Object.keys(data.fields)) {
+    const n = $("f-" + f), err = c.errors[f], started = choices[f]?.use === "typed" && (choices[f].entry || choices[f].reason);
+    n.classList.toggle("open", !!err);
+    n.querySelector(".value").textContent = err ? "" : shown(f, c.values[f]);
+    n.querySelector(".state").textContent = err ? (data.report.conflicts[f] ? "Choose one" : "Missing") : "";
+    n.querySelector(".error").textContent = err && started ? err[0].toUpperCase() + err.slice(1) : "";
+  }
+  finish();
+}
+function finish() {
+  const n = checked ? Object.keys(checked.errors).length : 1;
+  $("finish").hidden = data.unsupported;
+  $("left").textContent = n ? `${n} dimension${n > 1 ? "s" : ""} left to settle` : checked.problems.length ? "These sizes cannot make a part:" : "Every dimension is settled.";
+  $("problems").textContent = checked ? checked.problems.join("; ") : "";
+  if (data.approval && !Object.keys(choices).length) $("left").textContent = "Already approved. To build it again, make your choices again.";
+  $("go").disabled = !!(n || checked.problems.length || !$("who").value.trim());
+}
+function drawResult(a) {
+  $("result").hidden = !a; if (!a) return;
+  const ok = a.status === "approved";
+  $("result").replaceChildren(
+    el("h2", { textContent: ok ? "Approved and built" : "Built, but it does not match" }),
+    el("div", { className: "from", textContent: `${a.reviewer}, ${new Date(a.time).toLocaleString()}` }),
+    el("img", { src: `/files/${data.id}/svg?${Date.parse(a.time)}`, alt: `3D view of ${a.part}` }),
+    ok ? el("a", { href: `/files/${data.id}/step`, textContent: "Download STEP file" }) : el("div", { className: "error", textContent: a.problems.join("; ") }),
+    el("table", {}, el("tr", {}, ...["Dimension", "Approved", "Measured", "Source"].map(t => el("th", { textContent: t }))),
+      ...Object.entries(a.decisions).map(([f, d]) => el("tr", {}, ...[data.fields[f], d.value, a.measured_mm[f], d.source].map(t => el("td", { textContent: t }))))));
+}
+$("finish").onsubmit = async ev => {
+  ev.preventDefault();
+  $("go").disabled = true; $("go").textContent = "Building…";
+  try {
+    const a = await api(`/api/cases/${data.id}/approve`, { choices, reviewer: $("who").value });
+    data.approval = a; drawResult(a); $("fields").scrollTop = 0; await listCases(data.id); finish();
+  } catch (e) { $("problems").textContent = e.message; $("go").disabled = false; }
+  $("go").textContent = "Approve and build";
+};
+$("who").oninput = finish;
+$("case").onchange = () => open($("case").value);
+$("in").onclick = () => { zoom = Math.min(400, zoom + 50); drawPage(); };
+$("out").onclick = () => { zoom = Math.max(50, zoom - 50); drawPage(); };
+listCases().then(() => open($("case").value)).catch(e => { $("banner").replaceChildren(el("p", { className: "note bad", textContent: "Could not load: " + e.message })); });
+</script>
+</body>
+</html>

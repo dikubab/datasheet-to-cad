@@ -1,0 +1,22 @@
+[
+ {"id": "wurth", "part": "612 020 216 21", "page": 5,
+  "source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2446/Box%20Header_IDC%20Conn%20WR-BHD.pdf",
+  "printed": {"positions": [20], "pitch": [2.54], "length": [33.06], "width": [8.85, 9.10], "height": [8.85, 9.10], "key": [4.5], "pin": [0.64], "tail": [3.0]},
+  "derived": {},
+  "note": "9.10 includes small ribs/standoffs. The drawing is a picture: none of its numbers are in the PDF text."},
+ {"id": "adamtech", "part": "BHR-34-VUA", "page": 37,
+  "source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8301/Page_248-301.pdf",
+  "printed": {"positions": [34], "pitch": [2.54], "width": [8.8], "height": [8.8, 9.1], "key": [4.5], "pin": [0.64], "tail": [3.3]},
+  "derived": {"length": 50.8, "wall": 1.27},
+  "note": "Length is a formula. 9.10 includes standoffs. Right-angle and SMT versions share the page."},
+ {"id": "wsk", "part": "WSK20G", "page": 1,
+  "source": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6161/WSKxxG.pdf",
+  "printed": {"positions": [20], "pitch": [2.54], "width": [8.3], "height": [10.03, 13.0], "key": [4.36]},
+  "derived": {"length": 35.7, "wall": 0.9},
+  "note": "Cable-mounted header: there is no solder tail (2.5 is the cable-piercing contact), so this part type is not supported."},
+ {"id": "chufon", "part": "5008A20SGPB", "page": 1,
+  "source": "https://chufon.com.tw/customer/chufon_1/upload/Chufon-54.pdf",
+  "printed": {"positions": [20], "pitch": [2.54], "length": [33.02], "width": [8.8], "height": [9.0], "pin": [0.64]},
+  "derived": {"tail": 2.8, "wall": 1.15, "floor": 2.16},
+  "note": "Tail is 11.80 - 9.00; the printed 2.8 belongs to the right-angle version. 6.34 is the key slot depth, not its width."}
+]
